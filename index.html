@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Basic SEO -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Free Text to QR Code Generator Online</title>
+
+    <meta
+      name="description"
+      content="Free online Text to QR Code Generator. Convert text, links, phone numbers, emails, and messages into downloadable QR codes instantly."
+    />
+
+    <meta
+      name="keywords"
+      content="text to qr code, qr code generator, free qr code generator, online qr code generator, create qr code, qr code maker"
+    />
+
+    <meta name="author" content="Text to QR Code Generator" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Replace this URL after deployment -->
+    <link rel="canonical" href="https://your-domain-name.netlify.app/" />
+
+    <!-- Open Graph SEO -->
+    <meta property="og:title" content="Free Text to QR Code Generator Online" />
+    <meta
+      property="og:description"
+      content="Create QR codes from text or links instantly. Free, simple, responsive, and downloadable."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://your-domain-name.netlify.app/" />
+
+    <!-- Twitter SEO -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Free Text to QR Code Generator Online"
+    />
+    <meta
+      name="twitter:description"
+      content="Generate QR codes from text, links, emails, and messages for free."
+    />
+
+    <!-- Structured Data SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Free Text to QR Code Generator",
+        "url": "https://your-domain-name.netlify.app/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "All",
+        "description": "A free online tool to convert text and URLs into QR codes instantly.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #172033;
+        --muted: #667085;
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --border: #d9e0ec;
+        --success: #059669;
+        --danger: #dc2626;
+        --shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(37, 99, 235, 0.12),
+            transparent 35%
+          ),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      .page {
+        width: min(1120px, 92%);
+        margin: 0 auto;
+        padding: 32px 0;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .badge {
+        display: inline-block;
+        background: #e8f0ff;
+        color: var(--primary);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: clamp(32px, 6vw, 58px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        margin-bottom: 16px;
+      }
+
+      .subtitle {
+        max-width: 720px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+
+      .input-card h2,
+      .output-card h2,
+      .seo-section h2 {
+        font-size: 24px;
+        margin-bottom: 14px;
+      }
+
+      label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      textarea,
+      input,
+      select {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px 14px;
+        font-size: 16px;
+        color: var(--text);
+        background: #fff;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      textarea {
+        min-height: 155px;
+        resize: vertical;
+        margin-bottom: 18px;
+      }
+
+      textarea:focus,
+      input:focus,
+      select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: none;
+        border-radius: 12px;
+        padding: 13px 18px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          background 0.2s,
+          opacity 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .primary-btn {
+        background: var(--primary);
+        color: white;
+        flex: 1;
+      }
+
+      .primary-btn:hover {
+        background: var(--primary-dark);
+      }
+
+      .secondary-btn {
+        background: #eef2f7;
+        color: var(--text);
+      }
+
+      .download-btn {
+        background: var(--success);
+        color: white;
+        width: 100%;
+        margin-top: 16px;
+        display: none;
+      }
+
+      .download-btn.show {
+        display: block;
+      }
+
+      .output-card {
+        text-align: center;
+      }
+
+      .qr-box {
+        min-height: 320px;
+        border: 2px dashed var(--border);
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: #fbfcff;
+        margin-top: 12px;
+      }
+
+      canvas {
+        max-width: 100%;
+        height: auto;
+        background: white;
+        border-radius: 8px;
+      }
+
+      .empty-state {
+        color: var(--muted);
+        max-width: 260px;
+        font-size: 15px;
+      }
+
+      .message {
+        margin-top: 14px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .message.error {
+        color: var(--danger);
+        font-weight: 700;
+      }
+
+      .message.success {
+        color: var(--success);
+        font-weight: 700;
+      }
+
+      .seo-section {
+        margin-top: 26px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+
+      .seo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 16px;
+      }
+
+      .seo-box {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+
+      .seo-box h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .seo-box p {
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 850px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+
+        .options,
+        .seo-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card,
+        .seo-section {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .page {
+          width: 94%;
+          padding: 22px 0;
+        }
+
+        .btn-row {
+          flex-direction: column;
+        }
+
+        button {
+          width: 100%;
+        }
+
+        .qr-box {
+          min-height: 260px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <span class="badge">Free Online Tool</span>
+        <h1>Text to QR Code Generator</h1>
+        <p class="subtitle">
+          Convert text, links, phone numbers, emails, and messages into a QR
+          code instantly. No signup, no external library, and no internet
+          dependency after loading this page.
+        </p>
+      </header>
+
+      <main>
+        <section class="card input-card" aria-labelledby="generator-title">
+          <h2 id="generator-title">Create Your QR Code</h2>
+
+          <label for="qrText">Enter text or URL</label>
+          <textarea
+            id="qrText"
+            placeholder="Example: https://example.com or any text message"
+          ></textarea>
+
+          <div class="options">
+            <div>
+              <label for="qrSize">Size</label>
+              <select id="qrSize">
+                <option value="220">Small</option>
+                <option value="300" selected>Medium</option>
+                <option value="420">Large</option>
+                <option value="560">Extra Large</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="darkColor">QR Color</label>
+              <input id="darkColor" type="color" value="#111827" />
+            </div>
+
+            <div>
+              <label for="lightColor">Background</label>
+              <input id="lightColor" type="color" value="#ffffff" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="primary-btn" id="generateBtn" type="button">
+              Generate QR Code
+            </button>
+
+            <button class="secondary-btn" id="clearBtn" type="button">
+              Clear
+            </button>
+          </div>
+
+          <p id="statusMessage" class="message">
+            Tip: Use a short text or URL for better scanning.
+          </p>
+        </section>
+
+        <section class="card output-card" aria-labelledby="result-title">
+          <h2 id="result-title">Your QR Code</h2>
+
+          <div class="qr-box" id="qrBox">
+            <p class="empty-state">
+              Your QR code will appear here after you click Generate QR Code.
+            </p>
+          </div>
+
+          <button class="download-btn" id="downloadBtn" type="button">
+            Download QR Code PNG
+          </button>
+        </section>
+      </main>
+
+      <section class="seo-section">
+        <h2>Free QR Code Generator for Text and Links</h2>
+        <p>
+          This free Text to QR Code Generator helps you create QR codes for
+          websites, plain text, contact details, email addresses, phone numbers,
+          Wi-Fi text, and short messages. It works on mobile, tablet, and
+          desktop devices.
+        </p>
+
+        <div class="seo-grid">
+          <article class="seo-box">
+            <h3>Fast QR Creation</h3>
+            <p>Create a QR code instantly from any text or URL.</p>
+          </article>
+
+          <article class="seo-box">
+            <h3>Download as PNG</h3>
+            <p>Save your generated QR code as a high-quality PNG image.</p>
+          </article>
+
+          <article class="seo-box">
+            <h3>Mobile Friendly</h3>
+            <p>Responsive layout that works smoothly on all screen sizes.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          © <span id="year"></span> Free Text to QR Code Generator. All rights
+          reserved.
+        </p>
+      </footer>
+    </div>
+
+    <noscript>
+      Please enable JavaScript to use this QR Code Generator.
+    </noscript>
+
+    <script>
+      /*
+      Pure JavaScript QR Code Generator
+      No CDN, no external file, no internet dependency.
+
+      This implementation creates QR Codes using byte mode.
+      It is suitable for normal text, URLs, emails, phone numbers, and short messages.
+    */
+
+      const QR = (() => {
+        const PAD0 = 0xec;
+        const PAD1 = 0x11;
+
+        const capacityTable = [
+          null,
+          { size: 21, data: 19, ecc: 7, blocks: 1 },
+          { size: 25, data: 34, ecc: 10, blocks: 1 },
+          { size: 29, data: 55, ecc: 15, blocks: 1 },
+          { size: 33, data: 80, ecc: 20, blocks: 1 },
+          { size: 37, data: 108, ecc: 26, blocks: 1 },
+          { size: 41, data: 136, ecc: 18, blocks: 2 },
+          { size: 45, data: 156, ecc: 20, blocks: 2 },
+          { size: 49, data: 194, ecc: 24, blocks: 2 },
+          { size: 53, data: 232, ecc: 30, blocks: 2 },
+          { size: 57, data: 274, ecc: 18, blocks: 4 },
+        ];
+
+        const alignmentPatterns = {
+          1: [],
+          2: [6, 18],
+          3: [6, 22],
+          4: [6, 26],
+          5: [6, 30],
+          6: [6, 34],
+          7: [6, 22, 38],
+          8: [6, 24, 42],
+          9: [6, 26, 46],
+          10: [6, 28, 50],
+        };
+
+        const EXP = new Array(512);
+        const LOG = new Array(256);
+
+        function initGaloisTables() {
+          let x = 1;
+
+          for (let i = 0; i < 255; i++) {
+            EXP[i] = x;
+            LOG[x] = i;
+            x <<= 1;
+
+            if (x & 0x100) {
+              x ^= 0x11d;
+            }
+          }
+
+          for (let i = 255; i < 512; i++) {
+            EXP[i] = EXP[i - 255];
+          }
+        }
+
+        initGaloisTables();
+
+        function gmul(a, b) {
+          if (a === 0 || b === 0) return 0;
+          return EXP[LOG[a] + LOG[b]];
+        }
+
+        function reedSolomonGenerator(degree) {
+          let poly = [1];
+
+          for (let i = 0; i < degree; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= gmul(poly[j], 1);
+              next[j + 1] ^= gmul(poly[j], EXP[i]);
+            }
+
+            poly = next;
+          }
+
+          return poly;
+        }
+
+        function reedSolomonRemainder(data, degree) {
+          const generator = reedSolomonGenerator(degree);
+          const result = new Array(degree).fill(0);
+
+          for (const value of data) {
+            const factor = value ^ result.shift();
+            result.push(0);
+
+            for (let i = 0; i < degree; i++) {
+              result[i] ^= gmul(generator[i + 1], factor);
+            }
+          }
+
+          return result;
+        }
+
+        function utf8Bytes(text) {
+          return Array.from(new TextEncoder().encode(text));
+        }
+
+        class BitBuffer {
+          constructor() {
+            this.bits = [];
+          }
+
+          append(value, length) {
+            for (let i = length - 1; i >= 0; i--) {
+              this.bits.push((value >>> i) & 1);
+            }
+          }
+
+          appendBytes(bytes) {
+            for (const byte of bytes) {
+              this.append(byte, 8);
+            }
+          }
+
+          toBytes() {
+            const result = [];
+
+            for (let i = 0; i < this.bits.length; i += 8) {
+              let value = 0;
+
+              for (let j = 0; j < 8; j++) {
+                value = (value << 1) | (this.bits[i + j] || 0);
+              }
+
+              result.push(value);
+            }
+
+            return result;
+          }
+        }
+
+        function chooseVersion(byteLength) {
+          for (let version = 1; version <= 10; version++) {
+            const capacity = capacityTable[version].data;
+            const countBits = version <= 9 ? 8 : 16;
+            const neededBits = 4 + countBits + byteLength * 8;
+
+            if (neededBits <= capacity * 8) {
+              return version;
+            }
+          }
+
+          throw new Error("Text is too long. Please use shorter text.");
+        }
+
+        function createDataCodewords(text, version) {
+          const bytes = utf8Bytes(text);
+          const capacity = capacityTable[version].data;
+          const buffer = new BitBuffer();
+          const countBits = version <= 9 ? 8 : 16;
+
+          buffer.append(0b0100, 4);
+          buffer.append(bytes.length, countBits);
+          buffer.appendBytes(bytes);
+
+          const maxBits = capacity * 8;
+          const terminator = Math.min(4, maxBits - buffer.bits.length);
+          buffer.append(0, terminator);
+
+          while (buffer.bits.length % 8 !== 0) {
+            buffer.bits.push(0);
+          }
+
+          const data = buffer.toBytes();
+
+          while (data.length < capacity) {
+            data.push(data.length % 2 === 0 ? PAD0 : PAD1);
+          }
+
+          return data;
+        }
+
+        function splitBlocks(data, blocks) {
+          if (blocks === 1) return [data];
+
+          const result = [];
+          const baseSize = Math.floor(data.length / blocks);
+          let extra = data.length % blocks;
+          let index = 0;
+
+          for (let i = 0; i < blocks; i++) {
+            const size = baseSize + (extra > 0 ? 1 : 0);
+            extra--;
+            result.push(data.slice(index, index + size));
+            index += size;
+          }
+
+          return result;
+        }
+
+        function interleave(blocks) {
+          const result = [];
+          const maxLength = Math.max(...blocks.map((block) => block.length));
+
+          for (let i = 0; i < maxLength; i++) {
+            for (const block of blocks) {
+              if (i < block.length) result.push(block[i]);
+            }
+          }
+
+          return result;
+        }
+
+        function makeMatrix(size) {
+          return Array.from({ length: size }, () => Array(size).fill(null));
+        }
+
+        function setReserved(reserved, row, col, value = true) {
+          if (
+            row >= 0 &&
+            row < reserved.length &&
+            col >= 0 &&
+            col < reserved.length
+          ) {
+            reserved[row][col] = value;
+          }
+        }
+
+        function placeFinder(matrix, reserved, row, col) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = row + r;
+              const cc = col + c;
+
+              if (
+                rr < 0 ||
+                rr >= matrix.length ||
+                cc < 0 ||
+                cc >= matrix.length
+              ) {
+                continue;
+              }
+
+              const inBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+
+              matrix[rr][cc] = inBorder || inCenter;
+              reserved[rr][cc] = true;
+            }
+          }
+        }
+
+        function placeTiming(matrix, reserved) {
+          const size = matrix.length;
+
+          for (let i = 8; i < size - 8; i++) {
+            const value = i % 2 === 0;
+
+            if (matrix[6][i] === null) {
+              matrix[6][i] = value;
+              reserved[6][i] = true;
+            }
+
+            if (matrix[i][6] === null) {
+              matrix[i][6] = value;
+              reserved[i][6] = true;
+            }
+          }
+        }
+
+        function placeAlignment(matrix, reserved, version) {
+          const positions = alignmentPatterns[version];
+
+          for (const row of positions) {
+            for (const col of positions) {
+              const overlapsFinder =
+                (row === 6 && col === 6) ||
+                (row === 6 && col === matrix.length - 7) ||
+                (row === matrix.length - 7 && col === 6);
+
+              if (overlapsFinder) continue;
+
+              for (let r = -2; r <= 2; r++) {
+                for (let c = -2; c <= 2; c++) {
+                  const rr = row + r;
+                  const cc = col + c;
+                  const border = Math.max(Math.abs(r), Math.abs(c)) === 2;
+                  const center = r === 0 && c === 0;
+
+                  matrix[rr][cc] = border || center;
+                  reserved[rr][cc] = true;
+                }
+              }
+            }
+          }
+        }
+
+        function reserveFormatAreas(matrix, reserved) {
+          const size = matrix.length;
+
+          for (let i = 0; i < 9; i++) {
+            setReserved(reserved, 8, i);
+            setReserved(reserved, i, 8);
+            setReserved(reserved, 8, size - 1 - i);
+            setReserved(reserved, size - 1 - i, 8);
+          }
+
+          matrix[size - 8][8] = true;
+          reserved[size - 8][8] = true;
+        }
+
+        function getDataBits(codewords) {
+          const bits = [];
+
+          for (const byte of codewords) {
+            for (let i = 7; i >= 0; i--) {
+              bits.push((byte >>> i) & 1);
+            }
+          }
+
+          return bits;
+        }
+
+        function placeData(matrix, reserved, bits) {
+          const size = matrix.length;
+          let bitIndex = 0;
+          let direction = -1;
+
+          for (let col = size - 1; col > 0; col -= 2) {
+            if (col === 6) col--;
+
+            for (let i = 0; i < size; i++) {
+              const row = direction === -1 ? size - 1 - i : i;
+
+              for (let offset = 0; offset < 2; offset++) {
+                const cc = col - offset;
+
+                if (!reserved[row][cc]) {
+                  matrix[row][cc] =
+                    bitIndex < bits.length ? bits[bitIndex] === 1 : false;
+                  bitIndex++;
+                }
+              }
+            }
+
+            direction *= -1;
+          }
+        }
+
+        function maskBit(mask, row, col) {
+          switch (mask) {
+            case 0:
+              return (row + col) % 2 === 0;
+            case 1:
+              return row % 2 === 0;
+            case 2:
+              return col % 3 === 0;
+            case 3:
+              return (row + col) % 3 === 0;
+            case 4:
+              return (Math.floor(row / 2) + Math.floor(col / 3)) % 2 === 0;
+            case 5:
+              return ((row * col) % 2) + ((row * col) % 3) === 0;
+            case 6:
+              return (((row * col) % 2) + ((row * col) % 3)) % 2 === 0;
+            case 7:
+              return (((row + col) % 2) + ((row * col) % 3)) % 2 === 0;
+            default:
+              return false;
+          }
+        }
+
+        function applyMask(matrix, reserved, mask) {
+          const size = matrix.length;
+          const copy = matrix.map((row) => row.slice());
+
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!reserved[r][c] && maskBit(mask, r, c)) {
+                copy[r][c] = !copy[r][c];
+              }
+            }
+          }
+
+          return copy;
+        }
+
+        function penalty(matrix) {
+          const size = matrix.length;
+          let score = 0;
+
+          for (let r = 0; r < size; r++) {
+            let runColor = matrix[r][0];
+            let runLength = 1;
+
+            for (let c = 1; c < size; c++) {
+              if (matrix[r][c] === runColor) {
+                runLength++;
+              } else {
+                if (runLength >= 5) score += 3 + (runLength - 5);
+                runColor = matrix[r][c];
+                runLength = 1;
+              }
+            }
+
+            if (runLength >= 5) score += 3 + (runLength - 5);
+          }
+
+          for (let c = 0; c < size; c++) {
+            let runColor = matrix[0][c];
+            let runLength = 1;
+
+            for (let r = 1; r < size; r++) {
+              if (matrix[r][c] === runColor) {
+                runLength++;
+              } else {
+                if (runLength >= 5) score += 3 + (runLength - 5);
+                runColor = matrix[r][c];
+                runLength = 1;
+              }
+            }
+
+            if (runLength >= 5) score += 3 + (runLength - 5);
+          }
+
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const color = matrix[r][c];
+
+              if (
+                matrix[r][c + 1] === color &&
+                matrix[r + 1][c] === color &&
+                matrix[r + 1][c + 1] === color
+              ) {
+                score += 3;
+              }
+            }
+          }
+
+          const pattern1 = [
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+          ];
+          const pattern2 = [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+          ];
+
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c <= size - 11; c++) {
+              const rowPattern = matrix[r].slice(c, c + 11);
+              if (
+                samePattern(rowPattern, pattern1) ||
+                samePattern(rowPattern, pattern2)
+              ) {
+                score += 40;
+              }
+            }
+          }
+
+          for (let c = 0; c < size; c++) {
+            for (let r = 0; r <= size - 11; r++) {
+              const colPattern = [];
+
+              for (let i = 0; i < 11; i++) {
+                colPattern.push(matrix[r + i][c]);
+              }
+
+              if (
+                samePattern(colPattern, pattern1) ||
+                samePattern(colPattern, pattern2)
+              ) {
+                score += 40;
+              }
+            }
+          }
+
+          let dark = 0;
+
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (matrix[r][c]) dark++;
+            }
+          }
+
+          const total = size * size;
+          const percent = (dark * 100) / total;
+          score += Math.floor(Math.abs(percent - 50) / 5) * 10;
+
+          return score;
+        }
+
+        function samePattern(a, b) {
+          for (let i = 0; i < a.length; i++) {
+            if (a[i] !== b[i]) return false;
+          }
+
+          return true;
+        }
+
+        function bchFormat(value) {
+          let data = value << 10;
+          const generator = 0b10100110111;
+
+          for (let i = 14; i >= 10; i--) {
+            if (((data >>> i) & 1) !== 0) {
+              data ^= generator << (i - 10);
+            }
+          }
+
+          return ((value << 10) | data) ^ 0b101010000010010;
+        }
+
+        function placeFormat(matrix, mask) {
+          const size = matrix.length;
+          const eccLevelM = 0b00;
+          const format = bchFormat((eccLevelM << 3) | mask);
+
+          for (let i = 0; i < 15; i++) {
+            const bit = ((format >>> i) & 1) === 1;
+
+            const positions1 = [
+              [8, 0],
+              [8, 1],
+              [8, 2],
+              [8, 3],
+              [8, 4],
+              [8, 5],
+              [8, 7],
+              [8, 8],
+              [7, 8],
+              [5, 8],
+              [4, 8],
+              [3, 8],
+              [2, 8],
+              [1, 8],
+              [0, 8],
+            ];
+
+            const positions2 = [
+              [size - 1, 8],
+              [size - 2, 8],
+              [size - 3, 8],
+              [size - 4, 8],
+              [size - 5, 8],
+              [size - 6, 8],
+              [size - 7, 8],
+              [8, size - 8],
+              [8, size - 7],
+              [8, size - 6],
+              [8, size - 5],
+              [8, size - 4],
+              [8, size - 3],
+              [8, size - 2],
+              [8, size - 1],
+            ];
+
+            const [r1, c1] = positions1[i];
+            const [r2, c2] = positions2[i];
+
+            matrix[r1][c1] = bit;
+            matrix[r2][c2] = bit;
+          }
+        }
+
+        function createMatrix(text) {
+          const byteLength = utf8Bytes(text).length;
+          const version = chooseVersion(byteLength);
+          const info = capacityTable[version];
+
+          const data = createDataCodewords(text, version);
+          const dataBlocks = splitBlocks(data, info.blocks);
+          const eccBlocks = dataBlocks.map((block) =>
+            reedSolomonRemainder(block, info.ecc),
+          );
+          const codewords = interleave(dataBlocks).concat(
+            interleave(eccBlocks),
+          );
+          const bits = getDataBits(codewords);
+
+          const matrix = makeMatrix(info.size);
+          const reserved = makeMatrix(info.size).map((row) =>
+            row.map(() => false),
+          );
+
+          placeFinder(matrix, reserved, 0, 0);
+          placeFinder(matrix, reserved, 0, info.size - 7);
+          placeFinder(matrix, reserved, info.size - 7, 0);
+          placeTiming(matrix, reserved);
+          placeAlignment(matrix, reserved, version);
+          reserveFormatAreas(matrix, reserved);
+          placeData(matrix, reserved, bits);
+
+          let bestMatrix = null;
+          let bestMask = 0;
+          let bestPenalty = Infinity;
+
+          for (let mask = 0; mask < 8; mask++) {
+            const masked = applyMask(matrix, reserved, mask);
+            placeFormat(masked, mask);
+
+            const score = penalty(masked);
+
+            if (score < bestPenalty) {
+              bestPenalty = score;
+              bestMatrix = masked;
+              bestMask = mask;
+            }
+          }
+
+          placeFormat(bestMatrix, bestMask);
+
+          return bestMatrix;
+        }
+
+        function drawToCanvas(text, canvas, size, darkColor, lightColor) {
+          const matrix = createMatrix(text);
+          const quietZone = 4;
+          const moduleCount = matrix.length;
+          const totalModules = moduleCount + quietZone * 2;
+          const scale = Math.floor(size / totalModules);
+          const finalSize = scale * totalModules;
+
+          canvas.width = finalSize;
+          canvas.height = finalSize;
+
+          const ctx = canvas.getContext("2d");
+
+          ctx.fillStyle = lightColor;
+          ctx.fillRect(0, 0, finalSize, finalSize);
+
+          ctx.fillStyle = darkColor;
+
+          for (let row = 0; row < moduleCount; row++) {
+            for (let col = 0; col < moduleCount; col++) {
+              if (matrix[row][col]) {
+                ctx.fillRect(
+                  (col + quietZone) * scale,
+                  (row + quietZone) * scale,
+                  scale,
+                  scale,
+                );
+              }
+            }
+          }
+        }
+
+        return {
+          drawToCanvas,
+        };
+      })();
+
+      const qrText = document.getElementById("qrText");
+      const qrSize = document.getElementById("qrSize");
+      const darkColor = document.getElementById("darkColor");
+      const lightColor = document.getElementById("lightColor");
+      const generateBtn = document.getElementById("generateBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const qrBox = document.getElementById("qrBox");
+      const statusMessage = document.getElementById("statusMessage");
+      const year = document.getElementById("year");
+
+      let currentCanvas = null;
+
+      year.textContent = new Date().getFullYear();
+
+      function setMessage(text, type) {
+        statusMessage.textContent = text;
+        statusMessage.className = "message";
+
+        if (type) {
+          statusMessage.classList.add(type);
+        }
+      }
+
+      function generateQRCode() {
+        const text = qrText.value.trim();
+
+        if (!text) {
+          setMessage("Please enter text or a URL first.", "error");
+          qrText.focus();
+          return;
+        }
+
+        try {
+          qrBox.innerHTML = "";
+
+          const canvas = document.createElement("canvas");
+
+          QR.drawToCanvas(
+            text,
+            canvas,
+            Number(qrSize.value),
+            darkColor.value,
+            lightColor.value,
+          );
+
+          qrBox.appendChild(canvas);
+          currentCanvas = canvas;
+          downloadBtn.classList.add("show");
+
+          setMessage("QR code generated successfully.", "success");
+        } catch (error) {
+          setMessage(error.message || "Unable to generate QR code.", "error");
+        }
+      }
+
+      function clearQRCode() {
+        qrText.value = "";
+        qrBox.innerHTML =
+          '<p class="empty-state">Your QR code will appear here after you click Generate QR Code.</p>';
+        downloadBtn.classList.remove("show");
+        currentCanvas = null;
+        setMessage("Tip: Use a short text or URL for better scanning.");
+        qrText.focus();
+      }
+
+      function downloadQRCode() {
+        if (!currentCanvas) {
+          setMessage("Please generate a QR code first.", "error");
+          return;
+        }
+
+        const link = document.createElement("a");
+        link.download = "qr-code.png";
+        link.href = currentCanvas.toDataURL("image/png");
+        link.click();
+      }
+
+      generateBtn.addEventListener("click", generateQRCode);
+      clearBtn.addEventListener("click", clearQRCode);
+      downloadBtn.addEventListener("click", downloadQRCode);
+
+      qrText.addEventListener("keydown", (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+          generateQRCode();
+        }
+      });
+    </script>
+  </body>
+</html>
