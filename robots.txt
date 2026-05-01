@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quickqr-gen.netlify.app/sitemap.xml
